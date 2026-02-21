@@ -48,7 +48,7 @@ class UserSeeder extends Seeder
 
             'user' =>
             [
-                'name' => 'User1',
+                'name' => 'User1', 
                 'email' => 'user1@gmail.com',
                 'password' => Hash::make('Aa111111'),
                 'username' => 'us1',
