@@ -2,32 +2,24 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        // data
+        // CORREÇÃO: Estrutura de array plano para garantir a inserção de todos os 5 registros
         $data = [
-            'admin' => [
+            [
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
                 'password' => Hash::make('Aa111111'),
                 'username' => 'ad',
                 'role' => 'admin',
-                'status' => 1],
-
-
-            'vendor' =>
+                'status' => 1
+            ],
             [
                 'name' => 'Vendor1',
                 'email' => 'vendor1@gmail.com',
@@ -44,11 +36,8 @@ class UserSeeder extends Seeder
                 'role' => 'vendor',
                 'status' => 0
             ],
-
-
-            'user' =>
             [
-                'name' => 'User1', 
+                'name' => 'User1',
                 'email' => 'user1@gmail.com',
                 'password' => Hash::make('Aa111111'),
                 'username' => 'us1',
@@ -63,11 +52,8 @@ class UserSeeder extends Seeder
                 'role' => 'user',
                 'status' => 0
             ],
-
         ];
 
-        // seed the db
-        foreach ($data as $role => $userData)
-            DB::table('users')->insert($userData);
+        DB::table('users')->insert($data); // CORREÇÃO: Inserção direta do array completo
     }
 }

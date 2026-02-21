@@ -57,3 +57,47 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+
+Nível 1: Tabelas Independentes (Fundação)
+    Estas tabelas devem ser as primeiras, pois não possuem chaves estrangeiras para as tabelas de negócio do e-commerce.
+
+    users: Necessária para vincular vendedores e notificações.
+
+    categories: Necessária para as subcategorias.
+
+    brands: Necessária para os produtos.
+
+
+
+Nível 2: Tabelas de Dependência Direta
+Estas dependem exclusivamente das tabelas do Nível 1.
+4.  sub_categories: Depende de category_id.
+5.  vendor_shop: Depende de user_id (vendedores).
+
+
+
+
+Nível 3: A Tabela Central
+products: Esta é a tabela mais complexa, pois exige que sub_category_id, brand_id e vendor_id já existam no banco.
+
+
+
+
+Nível 4: Tabelas Satélites de Produto e Loja
+product_images: Depende de product_id.
+
+product_offers: Depende de product_id.
+
+coupons: Depende de vendor_id (cada loja/vendedor emite seus cupons).
+
+
+
+
+Nível 5: Tabelas de Sistema e Infraestrutura
+Estas podem ser populadas a qualquer momento após a criação dos usuários, ou conforme o uso do sistema.
+10. notifications: Depende de um notifiable_id (geralmente um User).
+11. password_resets: Gerada por demanda do sistema.
+12. failed_jobs: Gerada por falhas em filas.
+13. personal_access_tokens: Gerada via API/Sanctum.
