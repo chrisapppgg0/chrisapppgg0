@@ -25,6 +25,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
 
             $table->timestamps();
+            $table->dateTime('deleted_at')->nullable()->default(null);
 
             // Constraint ligando à tabela users existente
             $table->foreign('user_id')

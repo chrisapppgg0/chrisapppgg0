@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
 
 
 // GUEST ROUTES ======================================================================
+
+
 
 // unauthenticated users
 Route::middleware(['guest'])->group(function(){
@@ -39,8 +42,14 @@ Route::middleware(['guest'])->group(function(){
 
 // for all authenticated
 Route::middleware(['auth'])->group(function(){
-    // form all authenticated
+
+    // home
+    Route::get('/', [MainController::class, 'index'])->name('main.home');
+
 });
+
+
+
 
 
 // just for admin
@@ -52,7 +61,7 @@ Route::middleware(['auth', 'can:admin'])->group(function(){
 
 
 // for vendor and user
-Route::middleware(['auth', 'can:vendor_and_user'])->group(function(){
+Route::middleware(['auth', 'can:admin_and_vendor'])->group(function(){
     // form vendor and user
 });
 

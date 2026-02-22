@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('brand_slug', 150)->unique();
 
             $table->timestamps();
+            $table->dateTime('deleted_at')->nullable()->default(null);
         });
     }
 

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('offer_product_id')->constrained('products')->onDelete('cascade');
 
             $table->timestamps();
+            $table->dateTime('deleted_at')->nullable()->default(null);
         });
     }
 

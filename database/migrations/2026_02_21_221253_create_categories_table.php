@@ -24,6 +24,7 @@ return new class extends Migration
             // Timestamps não estão no diagrama para esta tabela,
             // mas são recomendados para controle do Laravel.
             $table->timestamps();
+            $table->dateTime('deleted_at')->nullable()->default(null);
         });
     }
 

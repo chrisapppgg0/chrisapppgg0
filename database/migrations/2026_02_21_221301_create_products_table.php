@@ -28,6 +28,7 @@ return new class extends Migration
             $table->foreignId('vendor_id')->constrained('vendor_shop')->onDelete('cascade');
 
             $table->timestamps();
+            $table->dateTime('deleted_at')->nullable()->default(null);
         });
     }
 

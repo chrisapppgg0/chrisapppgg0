@@ -16,15 +16,13 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('username')->unique()->nullable(); // CORREÇÃO: Adicionado para o UserSeeder
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->timestamp('last_login')->nullable();
             $table->string('password');
-            $table->string('photo')->nullable(); // Campo presente no $fillable do seu Model
-            $table->text('address')->nullable(); // Campo presente no $fillable do seu Model
-            $table->string('phone_number')->nullable(); // Campo presente no $fillable do seu Model
             $table->enum('role', ['admin', 'vendor', 'user'])->default('user'); // CORREÇÃO: Adicionado para o UserSeeder
-            $table->tinyInteger('status')->default(0); // CORREÇÃO: Adicionado para o UserSeeder
+            $table->tinyInteger('status')->default(true); // CORREÇÃO: Adicionado para o UserSeeder
+            $table->dateTime('blocked_until')->nullable()->default(null);
+            $table->dateTime('deleted_at')->nullable()->default(null);
             $table->rememberToken();
             $table->timestamps();
         });

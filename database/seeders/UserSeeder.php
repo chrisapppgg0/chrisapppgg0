@@ -16,41 +16,36 @@ class UserSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
                 'password' => Hash::make('Aa111111'),
-                'username' => 'ad',
                 'role' => 'admin',
-                'status' => 1
+                'status' => true
             ],
             [
                 'name' => 'Vendor1',
                 'email' => 'vendor1@gmail.com',
                 'password' => Hash::make('Aa111111'),
-                'username' => 'vd1',
                 'role' => 'vendor',
-                'status' => 0
+                'status' => true
             ],
             [
                 'name' => 'Vendor2',
                 'email' => 'vendor2@gmail.com',
                 'password' => Hash::make('Aa111111'),
-                'username' => 'vd2',
                 'role' => 'vendor',
-                'status' => 0
+                'status' => true
             ],
             [
                 'name' => 'User1',
                 'email' => 'user1@gmail.com',
                 'password' => Hash::make('Aa111111'),
-                'username' => 'us1',
                 'role' => 'user',
-                'status' => 0
+                'status' => true
             ],
             [
                 'name' => 'User2',
                 'email' => 'user2@gmail.com',
                 'password' => Hash::make('Aa111111'),
-                'username' => 'us2',
                 'role' => 'user',
-                'status' => 0
+                'status' => true
             ],
         ];
 
