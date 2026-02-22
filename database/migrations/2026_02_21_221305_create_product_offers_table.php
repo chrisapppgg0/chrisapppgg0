@@ -9,23 +9,16 @@ return new class extends Migration
     public function up()
     {
         Schema::create('product_offers', function (Blueprint $table) {
-            $table->id('offer_id'); // No diagrama: offer_id int(11)
-
-            // Flags de ofertas conforme diagrama
+            $table->id();
             $table->tinyInteger('hot_deal')->default(0);
             $table->tinyInteger('featured_product')->default(0);
             $table->tinyInteger('special_offer')->default(0);
             $table->tinyInteger('special_deal')->default(0);
 
-            // Chave Estrangeira para Product
-            $table->unsignedBigInteger('offer_product_id');
+            // CORREÇÃO: Apontando para o 'id' da tabela products
+            $table->foreignId('offer_product_id')->constrained('products')->onDelete('cascade');
 
             $table->timestamps();
-
-            $table->foreign('offer_product_id')
-                  ->references('product_id')
-                  ->on('products')
-                  ->onDelete('cascade');
         });
     }
 

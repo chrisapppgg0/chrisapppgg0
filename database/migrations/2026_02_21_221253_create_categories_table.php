@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             // No diagrama está como int(11), usamos increments ou id customizado
-            $table->id('category_id');
+            $table->id();
 
             $table->string('category_name', 150);
             $table->string('category_image', 250)->nullable();

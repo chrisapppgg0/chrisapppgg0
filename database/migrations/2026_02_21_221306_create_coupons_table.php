@@ -9,22 +9,16 @@ return new class extends Migration
     public function up()
     {
         Schema::create('coupons', function (Blueprint $table) {
-            $table->id('coupon_id'); // No diagrama: coupon_id int(11)
-
+            $table->id();
             $table->string('coupon_code', 250)->unique();
             $table->smallInteger('discount_amount');
             $table->timestamp('expiration_date')->nullable();
             $table->tinyInteger('coupon_status')->default(1);
 
-            // Chave Estrangeira para Vendor_shop
-            $table->unsignedBigInteger('vendor_id');
+            // CORREÇÃO: Apontando para o 'id' da tabela vendor_shop
+            $table->foreignId('vendor_id')->constrained('vendor_shop')->onDelete('cascade');
 
             $table->timestamps();
-
-            $table->foreign('vendor_id')
-                  ->references('vendor_id')
-                  ->on('vendor_shop')
-                  ->onDelete('cascade');
         });
     }
 

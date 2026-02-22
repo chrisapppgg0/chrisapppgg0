@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('vendor_shop', function (Blueprint $table) {
             // No diagrama: vendor_id int(11)
-            $table->id('vendor_id');
+            $table->id();
 
             $table->string('shop_name', 200);
             $table->text('shop_description')->nullable();

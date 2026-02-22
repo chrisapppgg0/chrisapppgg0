@@ -14,24 +14,15 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sub_categories', function (Blueprint $table) {
-            // Conforme diagrama: sub_category_id int(11)
-            $table->id('sub_category_id');
+            $table->id();
+            $table->string('sub_category_name', 150);
+            $table->string('sub_category_image', 250)->nullable();
+            $table->string('sub_category_slug', 150)->unique();
 
-            $table->string('sub_category_name', 150); //
-            $table->string('sub_category_image', 250)->nullable(); //
-            $table->string('sub_category_slug', 150)->unique(); //
+            // CORREÇÃO: Cria a coluna category_id (FK) e aponta automaticamente para a coluna 'id' da tabela 'categories'
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
 
-            // Chave Estrangeira para Categories
-            // Nota: Usamos unsignedBigInteger para compatibilidade com o id() do Laravel
-            $table->unsignedBigInteger('category_id');
-
-            $table->timestamps(); // Presente no diagrama como created_at
-
-            // Definição da constraint de integridade
-            $table->foreign('category_id')
-                  ->references('category_id')
-                  ->on('categories')
-                  ->onDelete('cascade');
+            $table->timestamps();
         });
     }
 

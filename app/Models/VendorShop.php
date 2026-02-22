@@ -2,13 +2,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class VendorShop extends Model {
-    protected $table = 'vendor_shop';
-    protected $primaryKey = 'vendor_id';
-    protected $guarded = [];
+    protected $table = 'vendor_shop'; // Mantido pois foge do plural padrão (vendor_shops)
 
-    public function user() {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+    // CORREÇÃO: Removido $primaryKey e $guarded. Adicionado $fillable explícito.
+    protected $fillable = [
+        'shop_name',
+        'shop_description',
+        'user_id'
+    ];
+
+    // CORREÇÃO: Adicionada tipagem de retorno e removido o 3º parâmetro
+    public function user(): BelongsTo {
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

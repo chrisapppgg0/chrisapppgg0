@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('brands', function (Blueprint $table) {
             // No diagrama: brand_id int(11)
-            $table->id('brand_id');
+            $table->id();
 
             $table->string('brand_name', 150);
             $table->string('brand_image', 250)->nullable();

@@ -5,6 +5,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Brand extends Model {
     protected $table = 'brands';
-    protected $primaryKey = 'brand_id';
-    protected $guarded = [];
+
+    // CORREÇÃO: Removido $primaryKey e $guarded. Adicionado $fillable explícito.
+    protected $fillable = [
+        'brand_name',
+        'brand_image',
+        'brand_slug'
+    ];
 }

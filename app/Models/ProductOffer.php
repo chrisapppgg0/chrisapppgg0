@@ -5,6 +5,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductOffer extends Model {
     protected $table = 'product_offers';
-    protected $primaryKey = 'offer_id';
-    protected $guarded = [];
+
+    // CORREÇÃO: Removido $primaryKey e $guarded. Adicionado $fillable explícito.
+    protected $fillable = [
+        'hot_deal',
+        'featured_product',
+        'special_offer',
+        'special_deal',
+        'offer_product_id'
+    ];
 }

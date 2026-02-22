@@ -5,6 +5,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductImage extends Model {
     protected $table = 'product_images';
-    protected $primaryKey = 'image_id';
-    protected $guarded = [];
+
+    // CORREÇÃO: Removido $primaryKey e $guarded. Adicionado $fillable explícito.
+    protected $fillable = [
+        'product_image',
+        'image_product_id'
+    ];
 }
