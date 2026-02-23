@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     {{-- title and favicon --}}
-    <title>{{ config('app.name')}} {!! empty($subtitle) ? '' : ' &vellip; ' $subtitle !!}</title>
+    <title>{{ config('app.name')}} {!! empty($subtitle) ? '' : ' &vellip; ' . $subtitle !!}</title>
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico')}}">
 
     {{-- resources --}}
@@ -15,7 +15,7 @@
 
 
 </head>
-<body class="bg-zinc-200">
+<body class="bg-zinc-100">
 
     <x-layouts.top_bar />
 

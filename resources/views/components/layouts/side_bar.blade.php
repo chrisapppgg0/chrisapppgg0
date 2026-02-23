@@ -1,10 +1,10 @@
-<aside class="fixed left-0 top-0 h-screen w-64 bg-[var(--color-bg-main)] border-r border-zinc-200 overflow-y-auto z-40 flex flex-col transition-all duration-300">
+<aside class="fixed left-0 top-0 h-screen w-53 bg-[var(--color-bg-main)] border-r border-zinc-200 overflow-y-auto z-40 flex flex-col transition-all duration-300">
 
     {{-- Header / Logo --}}
     <div class="h-16 flex items-center px-6 border-b border-zinc-200">
         <a href="{{ route('main.home') }}" class="flex items-center gap-3">
-            <img src="{{ asset('assets/images/logo-icon.png') }}" class="w-8 h-8" alt="Logo">
-            <span class="title-1 text-lg uppercase tracking-widest text-zinc-900">{{ config('app.name', 'E-COMMERCE') }}</span>
+            <img src="{{ asset('assets/images/favicon.ico') }}" class="w-8 h-8" alt="Logo">
+            <span class="title-1 text-lg uppercase tracking-widest text-zinc-900">{{ config('app.name') }}</span>
         </a>
     </div>
 
@@ -20,7 +20,7 @@
         </a>
 
         {{-- Logout --}}
-        <form action="{{ route('logout') }}" method="POST">
+        <form action="#" method="POST">
             @csrf
             <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-600 hover:text-red-600 hover:bg-red-50/50 transition-colors cursor-pointer">
                 <i class="fa-solid fa-arrow-right-from-bracket text-lg w-5 text-center"></i>
@@ -56,9 +56,20 @@
                 </a>
 
                 <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-600 hover:text-cyan-600 hover:bg-cyan-50/50 transition-colors">
+                    <i class="fa-solid fa-star text-lg w-5 text-center"></i>
+                    <span>Categorias</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-600 hover:text-cyan-600 hover:bg-cyan-50/50 transition-colors">
+                    <i class="fa-solid fa-list text-lg w-5 text-center"></i>
+                    <span>Sub categorias</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-600 hover:text-cyan-600 hover:bg-cyan-50/50 transition-colors">
                     <i class="fa-solid fa-ticket text-lg w-5 text-center"></i>
                     <span>Cupons</span>
                 </a>
+
             </div>
         @endcan
 
