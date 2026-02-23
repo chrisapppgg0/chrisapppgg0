@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -44,7 +45,16 @@ Route::middleware(['guest'])->group(function(){
 Route::middleware(['auth'])->group(function(){
 
     // home
-    Route::get('/', [MainController::class, 'index'])->name('main.home');
+    Route::get('/', [VendorController::class, 'index'])->name('vendor.home');
+
+
+
+    // change password
+    Route::get('/change-password', [AuthController::class, 'changePassword'])->name('change.password');
+    Route::post('/change-password', [AuthController::class, 'changePasswordSubmit'])->name('change.password.submit');
+
+    // logout
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 });
 

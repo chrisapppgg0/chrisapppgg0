@@ -38,6 +38,9 @@
     .link1 { @apply text-xs text-zinc-400 hover:text-cyan-600 transition-colors;}       /* aplicado em "Esqueceu?" */
     .link2 { @apply text-zinc-900 font-semibold hover:text-cyan-600 transition-colors;} /* aplicado em "Criar agora" */
 
+    .btn-acess  {@apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-600 hover:text-cyan-600 hover:bg-cyan-50/50 transition-colors;}
+    .btn-format {@apply text-lg w-5 text-center;}
+
 
 
 }

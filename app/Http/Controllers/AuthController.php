@@ -38,24 +38,37 @@ class AuthController extends Controller
         // 3. check if the user exists and the password matches
         if($user && Hash::check($request->password, $user->password)) {
             $this->loginUser($user);
-            return redirect()->route('main.home');
+            return redirect()->route('vendor.home');
 
         } else {
             return redirect()->back()->withInput()->with('server_error', 'Login inválido');
         }
     }
 
-        private function loginUser($user) {
+    private function loginUser($user) {
 
-            // 1. update lastlogin and reset other fields
-            $user->last_login = now();
-            $user->blocked_until = null;
-            $user->save();
+        // 1. update lastlogin and reset other fields
+        $user->last_login = now();
+        $user->blocked_until = null;
+        $user->save();
 
-            // 2. place user in session
-            auth()->login($user);
+        // 2. place user in session
+        auth()->login($user);
+    }
 
-        }
+    public function logout(){
+        // logout
+        auth()->logout();
+
+        // invalidate session - clear all session data
+        session()->invalidate();
+
+        // regenerate session token
+        session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+
 
 
 }

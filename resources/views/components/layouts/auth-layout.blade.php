@@ -21,9 +21,11 @@
 
     <x-layouts.side_bar />
 
-    <div class="p-8">
-        {{ $slot }}
-    </div>
+    <main class="ml-55 pt-16 transition-all duration-300">
+        <div class="p-8">
+            {{ $slot }}
+        </div>
+    </main>
 
 </body>
 </html>
