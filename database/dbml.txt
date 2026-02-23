@@ -1,0 +1,197 @@
+// ==========================================
+// E-commerce Multi-Vendor ERD
+// Atualizado com Módulo de Transações/Pedidos
+// ==========================================
+
+Table users {
+  id bigint [primary key, increment]
+  name varchar
+  email varchar [unique]
+  last_login timestamp [null]
+  password varchar
+  role enum [default: 'user']
+  status tinyint [default: 1]
+  blocked_until datetime [null]
+  deleted_at datetime [null]
+  remember_token varchar [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table vendor_shop {
+  id bigint [primary key, increment]
+  shop_name varchar(200)
+  shop_description text [null]
+  user_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table categories {
+  id bigint [primary key, increment]
+  category_name varchar(150)
+  category_image varchar(250) [null]
+  category_slug varchar(150) [unique]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table sub_categories {
+  id bigint [primary key, increment]
+  sub_category_name varchar(150)
+  sub_category_image varchar(250) [null]
+  sub_category_slug varchar(150) [unique]
+  category_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table brands {
+  id bigint [primary key, increment]
+  brand_name varchar(150)
+  brand_image varchar(250) [null]
+  brand_slug varchar(150) [unique]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table products {
+  id bigint [primary key, increment]
+  product_name varchar(250)
+  product_code varchar(250) [null]
+  product_tags varchar(250) [null]
+  product_colors varchar(250) [null]
+  product_short_description text [null]
+  product_long_description text [null]
+  product_slug varchar(250) [unique]
+  product_price decimal(15,2)
+  product_thumbnail varchar(250) [null]
+  product_status tinyint [default: 1]
+  product_quantity int
+  sub_category_id bigint
+  brand_id bigint
+  vendor_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table product_images {
+  id bigint [primary key, increment]
+  product_image varchar(250)
+  image_product_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table product_offers {
+  id bigint [primary key, increment]
+  hot_deal tinyint [default: 0]
+  featured_product tinyint [default: 0]
+  special_offer tinyint [default: 0]
+  special_deal tinyint [default: 0]
+  offer_product_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table coupons {
+  id bigint [primary key, increment]
+  coupon_code varchar(250) [unique]
+  discount_amount smallint
+  expiration_date timestamp [null]
+  coupon_status tinyint [default: 1]
+  vendor_id bigint
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+// ==========================================
+// Módulo de Transações / Pedidos (NOVAS)
+// ==========================================
+
+Table orders {
+  id bigint [primary key, increment]
+  user_id bigint
+  order_number varchar [unique]
+  total_amount decimal(15,2) [default: 0.00]
+  shipping_amount decimal(15,2) [default: 0.00]
+  payment_status varchar [default: 'pending']
+  order_status varchar [default: 'pending']
+  shipping_address text [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+  deleted_at datetime [null]
+}
+
+Table order_items {
+  id bigint [primary key, increment]
+  order_id bigint
+  product_id bigint
+  vendor_id bigint
+  quantity int
+  price decimal(15,2)
+  total decimal(15,2)
+  item_status varchar [default: 'pending']
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table transactions {
+  id bigint [primary key, increment]
+  order_id bigint
+  user_id bigint
+  transaction_id varchar [null]
+  payment_method varchar
+  amount decimal(15,2)
+  currency varchar [default: 'BRL']
+  status varchar
+  payload json [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+// ==========================================
+// Relacionamentos (Foreign Keys)
+// ==========================================
+
+// Usuários e Lojas
+Ref: vendor_shop.user_id > users.id
+
+// Categorias e Subcategorias
+Ref: sub_categories.category_id > categories.id
+
+// Relacionamentos Principais do Produto
+Ref: products.sub_category_id > sub_categories.id
+Ref: products.brand_id > brands.id
+Ref: products.vendor_id > vendor_shop.id
+
+// Detalhes do Produto
+Ref: product_images.image_product_id > products.id
+Ref: product_offers.offer_product_id - products.id // Relação 1:1
+
+// Cupons da Loja (Vendor)
+Ref: coupons.vendor_id > vendor_shop.id
+
+// ==========================================
+// Relacionamentos de Vendas e Financeiro
+// ==========================================
+
+// Pedido Global (Capa)
+Ref: orders.user_id > users.id
+
+// Itens do Pedido (A Regra de Ouro Multi-Vendor)
+Ref: order_items.order_id > orders.id
+Ref: order_items.product_id > products.id
+Ref: order_items.vendor_id > vendor_shop.id
+
+// Histórico Financeiro / Gateway
+Ref: transactions.order_id > orders.id
+Ref: transactions.user_id > users.id

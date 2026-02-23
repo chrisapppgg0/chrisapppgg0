@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             ProductImageSeeder::class,
             ProductOfferSeeder::class,
             CouponSeeder::class,
+            OrderSeeder::class, // <-- Adicionado para gerar as vendas de teste
         ]);
     }
 }
